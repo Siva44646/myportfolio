@@ -154,7 +154,7 @@ export default function AdminDashboard() {
       title: 'New Project',
       description: 'Project description',
       tech: 'React,Node',
-      github: '#',
+      github: '',
       demo: '#',
       color: 'from-cyan-500/20 via-blue-500/10 to-transparent'
     };
@@ -443,7 +443,7 @@ export default function AdminDashboard() {
                       </div>
                       <div className="space-y-2">
                         <label className="text-xs text-neutral-400">GitHub URL</label>
-                        <input value={project.github} onChange={(e) => handleProjectChange(project.id, 'github', e.target.value)} className="w-full bg-neutral-950 border border-white/10 rounded-xl px-4 py-2 text-sm outline-none focus:border-cyan-400/50" />
+                        <input value={project.github || ''} onChange={(e) => handleProjectChange(project.id, 'github', e.target.value)} placeholder="https://github.com/username/repo (leave blank to hide)" className="w-full bg-neutral-950 border border-white/10 rounded-xl px-4 py-2 text-sm outline-none focus:border-cyan-400/50" />
                       </div>
                       <div className="space-y-2">
                         <label className="text-xs text-neutral-400">Live Demo URL</label>

@@ -4,6 +4,26 @@ import { ExternalLink } from 'lucide-react'
 import { FiGithub } from 'react-icons/fi'
 import axios from 'axios'
 
+function getValidGithubUrl(url) {
+  if (!url || typeof url !== 'string') return null
+  const trimmed = url.trim()
+  if (!trimmed || trimmed === '#') return null
+
+  const hasScheme = /^[a-z][a-z0-9+.-]*:/i.test(trimmed)
+  if (hasScheme && !/^https?:\/\//i.test(trimmed)) return null
+
+  const normalized = hasScheme ? trimmed : `https://${trimmed}`
+  try {
+    const parsed = new URL(normalized)
+    if ((parsed.protocol !== 'http:' && parsed.protocol !== 'https:') || !parsed.hostname.includes('.')) {
+      return null
+    }
+    return parsed.href
+  } catch {
+    return null
+  }
+}
+
 function ProjectCard({ project, index }) {
   const ref = useRef(null)
   
@@ -35,6 +55,7 @@ function ProjectCard({ project, index }) {
   }
 
   const techArray = project.tech ? project.tech.split(',').map(t => t.trim()) : [];
+  const githubUrl = getValidGithubUrl(project.github);
 
   return (
     <motion.div
@@ -73,6 +94,18 @@ function ProjectCard({ project, index }) {
               <ExternalLink size={18} />
               Open Project
             </a>
+            {githubUrl && (
+              <a
+                href={githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="View Source Code"
+                aria-label={`View source code for ${project.title} on GitHub`}
+                className="inline-flex items-center justify-center p-1.5 rounded-full text-neutral-400 hover:text-cyan-400 hover:bg-white/5 transition-all duration-200 hover:scale-110"
+              >
+                <FiGithub size={18} />
+              </a>
+            )}
           </div>
         </div>
       </motion.div>
